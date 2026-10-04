@@ -1,0 +1,18 @@
+# 自动生成 / 临时产物
+Backups/
+*.bak
+*.tmp
+
+# 编辑器 / 系统产物
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*~
+.DS_Store
+
+# 注意：以下文件是【有意保留】的，不要加进忽略列表
+#   一键自动粘贴.user.js       —— 脚本本体（Tampermonkey 一键安装的目标文件）
+#   一键自动粘贴.v1.2.0.js     —— 原始版本，供对照
+#   一键自动粘贴.optimized.js  —— 工作副本
+#   README.md
