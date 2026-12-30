@@ -15,15 +15,7 @@
 
 ### 👉 [点此一键安装脚本](https://raw.githubusercontent.com/vc68/tampermonkey-auto-paste/main/%E4%B8%80%E9%94%AE%E8%87%AA%E5%8A%A8%E7%B2%98%E8%B4%B4.user.js)
 
-> ⚠️ **前置条件：本仓库是私有仓库，raw 链接匿名访问会返回 404。**
->
-> 用这个链接之前，**必须先在同一个浏览器里登录 GitHub 账号 vc68**，
-> 否则 Tampermonkey 会提示安装失败。如果换了浏览器或换了电脑，先登录 GitHub 再点链接。
->
-> 不想每次登录？把仓库设为 **Public**（Settings → 最下方 Danger Zone → Change visibility），
-> 链接就能在任何地方直接打开 —— 代价是脚本源码公开可见。
->
-> 或者直接用下面的「手动导入」，不需要仓库权限。
+> 仓库已设为公开，raw 链接可匿名访问，点上面的链接即可直接安装。
 
 ### 手动导入（备用方式）
 
@@ -87,6 +79,25 @@
 
 ## 更新日志
 
+### v2.2.2
+- contenteditable 插入按编辑器类型分层：框架编辑器（ProseMirror / Lexical / Slate / Quill / Draft / Monaco 等）走 paste 事件，原生 contenteditable 走 execCommand，都失败才走 Range
+- 框架编辑器彻底禁用 Range 兜底，改为明确提示手动 Ctrl+V
+- 合成 paste 事件的 `clipboardData` 注入加 `Object.defineProperty` 兜底
+- 去掉 `.disabled` 的 `pointer-events:none`，避免点击穿透误触页面元素
+- 目标编辑器未聚焦时显式落到末尾，避免 focus() 把光标顶到开头
+
+### v2.2.1
+- 去掉默认的 `navigator.clipboard.read()`（卡顿主因），改回 `readText()`；富文本 HTML 改为可选开关
+- 读剪贴板与查找目标并行；可见性判断优先 `checkVisibility()`；主文档快路径
+- 插入校验改用 `textContent`/`value` + `MutationObserver`；Range 兜底标记为 risky
+- 成功后按钮锁定 900ms → 200ms
+
+### v2.2.0
+- 修复 iframe 内重复渲染（`@noframes` + 顶层守卫）、Toast 淡出、contenteditable 后代误判、Shadow DOM 焦点识别等
+- 新增合成 paste 事件（含 text/html）、Alt+V 快捷键、maxlength 截断提示、选区备份
+- 粘贴优先 `execCommand('insertText')` 以支持 Ctrl+Z 撤销
+- 黑名单站点仍注册「移出黑名单」菜单入口
+
 ### v2.0.0
 - **修复拖动后位置被窗口缩放回滚**的问题
 - **修复 `position:fixed` 被祖先 transform 劫持**导致按钮跑偏
@@ -117,12 +128,11 @@
 
 ## 仓库维护说明
 
-本仓库由 WorkBuddy AI 维护。需要更新脚本时说一句「同步一下」，会自动：
+本仓库由 AI 协助维护。需要更新脚本时说一句「同步一下」，会自动：
 
-1. 把本地最新的 `一键自动粘贴.optimized.js` 复制为 `一键自动粘贴.user.js`
-2. 提交并推送，同时校验远端与本地 commit SHA 一致（确保字节完全保真）
-
-推送使用 30 天有效期的细粒度令牌，**不会**写入 `.git/config`。令牌过期后重新生成一个即可。
+1. 把本地最新的 `一键自动粘贴.optimized.js` 复制为 `一键自动粘贴.user.js`（两者内容一致）
+2. 脚本元数据里的 `@downloadURL` / `@updateURL` 指向本仓库 raw 固定链接，Tampermonkey 会自动检查更新
+3. 提交并推送，校验远端与本地一致
 
 ---
 
